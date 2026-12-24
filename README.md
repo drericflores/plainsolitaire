@@ -43,10 +43,8 @@ begin function main
 finish function
 ```
 
-| Folder or file | What it holds |
-|---|---|
+What is provided in this repo:
 | `src/plainsolitaire.s` | The final x86-64 assembly (NASM syntax) that `pasmc`.|
-| `tests/` | The rules tests, and a GUI test that drives the real window and checks pixels. |
 
 The original build chain is:
 
