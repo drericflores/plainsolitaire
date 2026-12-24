@@ -1,5 +1,7 @@
 # Plain Solitaire
 
+**DO NOT FOLLOW THE DEB AND INSTALL INSTRUCTIONS - ONLY THE ASSEMBLY CODE WAS PROVIDED**
+
 **Free solitaire for Linux: Klondike, FreeCell and Spider on a flat 2D or tipped 3D table.**
 Written in Plainasm, plain-English x86-64 assembly, with GTK 3 and Cairo.
 Native, tiny (about 50 KB) and Wayland-ready.
