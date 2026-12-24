@@ -1,6 +1,8 @@
 # Plain Solitaire
 
 **DO NOT FOLLOW THE DEB AND INSTALL INSTRUCTIONS - ONLY THE ASSEMBLY CODE WAS PROVIDED**
+**USE YOUR OWN ASSEMBLY COMPILER TO GENERATE THE LINUX BINARY**
+
 
 **Free solitaire for Linux: Klondike, FreeCell and Spider on a flat 2D or tipped 3D table.**
 Written in Plainasm, plain-English x86-64 assembly, with GTK 3 and Cairo.
@@ -28,29 +30,11 @@ Native, tiny (about 50 KB) and Wayland-ready.
 - **Four table colours:** teal, green felt, blue and burgundy. Your choices are remembered.
 - **Native and light.** Only GTK 3 and Cairo calls, no X11 calls, so it is Wayland-ready on Pop!_OS, COSMIC and GNOME.
 
-## Install
-
-### Debian package (Pop!_OS, Ubuntu, Debian)
-
-```
-./tools/make-deb.sh
-sudo apt install ./dist/plainsolitaire_<version>_amd64.deb
-```
-
-Remove it with `sudo apt remove plainsolitaire`.
-
-### Build from source
-
-Needs `python3`, `nasm`, `gcc`, `libgtk-3-dev`, `libcairo2-dev` and the Plainasm compiler (`pasmc`).
-
-```
-./build.sh          # builds build/plainsolitaire
-./install.sh        # adds it to the applications menu
 ```
 
 ## The code
 
-Plain Solitaire is written entirely in **Plainasm**. Each source statement becomes exactly one x86-64 instruction, so the finished program is small and nothing is hidden.
+Plain Solitaire is written Initially entirely in **Plainasm**. Each source statement becomes exactly one x86-64 instruction, so the finished program is small and nothing is hidden.
 
 ```
 begin function main
@@ -61,14 +45,10 @@ finish function
 
 | Folder or file | What it holds |
 |---|---|
-| `src/core.pasm` | The game: piles, deals, move rules for all three games, undo and the win check. It does no drawing. |
-| `src/draw.pasm` | The table: layouts, hit testing, card faces drawn as vector shapes, and the 2D and 3D views. In 3D each card is placed by a three-point fit of its projected corners, and mouse clicks use the exact inverse of the projection. |
-| `src/plainsolitaire.pasm` | The window, menus, toolbar, keys, status bar, dialogs and saved settings. |
-| `src/plainsolitaire.s` | The final x86-64 assembly (NASM syntax) that `pasmc` generates from the three files above. Linux only. |
+| `src/plainsolitaire.s` | The final x86-64 assembly (NASM syntax) that `pasmc`.|
 | `tests/` | The rules tests, and a GUI test that drives the real window and checks pixels. |
-| `tools/make-deb.sh` | Builds the Debian package. |
 
-The build chain is:
+The original build chain is:
 
 ```
 src/*.pasm  →  pasmc  →  plainsolitaire.s  →  nasm  →  gcc (GTK 3, Cairo)  →  plainsolitaire
