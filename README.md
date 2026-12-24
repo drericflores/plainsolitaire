@@ -1,64 +1,54 @@
-# Plain Solitaire
+<div align="center">
 
-**ONLY THE ASSEMBLY CODE IS PROVIDED**
-**USE YOUR OWN ASSEMBLY COMPILER TO GENERATE THE LINUX BINARY**
+# 🂡 Plain Solitaire
 
+### Free solitaire for Linux: Klondike, FreeCell and Spider on a flat 2D or tipped 3D table.
 
-**Free solitaire for Linux: Klondike, FreeCell and Spider on a flat 2D or tipped 3D table.**
-Written in Plainasm, plain-English x86-64 assembly, with GTK 3 and Cairo.
 Native, tiny (about 50 KB) and Wayland-ready.
 
 ![Platform](https://img.shields.io/badge/platform-Linux-informational)
-![Language](https://img.shields.io/badge/language-Plainasm%20(x86--64)-blue)
+![Architecture](https://img.shields.io/badge/arch-x86--64-blue)
 ![Price](https://img.shields.io/badge/price-free-brightgreen)
+
+</div>
 
 ---
 
-## The game
+A classic card game for the Linux community, free of charge. Plain Solitaire is a native Linux program built with GTK 3 and Cairo. It starts instantly, uses very little memory and runs on Pop!_OS, Ubuntu, Debian and other GTK 3 desktops, including Wayland sessions.
 
-| | |
+## The games
+
+| Game | What it is |
 |---|---|
-| **Klondike** | One, two or three card draw. The default is one card (easiest). |
+| **Klondike** | The classic. One, two or three card draw; one card is the default (easiest). |
 | **FreeCell** | Eight columns and four free cells, with every card face up. |
 | **Spider** | Two packs, ten columns. Play with one, two or four suits. |
 
-- **Two views of the same table.** Switch at any time between a flat **2D** table and a **3D** table tipped back in perspective, with card thickness and shadows. Five tilt steps.
-- **Menus:** Game, Game type, Difficulty, View, Help.
+## Features
+
+- **Two views of the same table.** Switch at any time between a flat **2D** table and a **3D** table tipped back in perspective, with card thickness and shadows (five tilt steps).
 - **Numbered deals.** Every game has a number, so a deal can be replayed or shared.
 - **Undo** up to 100 moves, and **Restart** the same deal.
 - **Automatic finish.** When a game can be won, the cards fly up to the foundations.
 - **Four table colours:** teal, green felt, blue and burgundy. Your choices are remembered.
-- **Native and light.** Only GTK 3 and Cairo calls, no X11 calls, so it is Wayland-ready on Pop!_OS, COSMIC and GNOME.
+- **Menus:** Game, Game type, Difficulty, View and Help, with the rules of each game one key away (F1).
+- **Light and native.** No web browser, no account, no internet connection.
 
+## Install
+
+Download the Debian package from the link provided by Anatolica Consulting LLC, then:
+
+```bash
+sudo apt install ./plainsolitaire_0.3.4_amd64.deb
 ```
 
-## The code
+Start **Plain Solitaire** from your applications menu (press Super and type *Plain Solitaire*).
+To remove it: `sudo apt remove plainsolitaire`.
 
-Plain Solitaire is written Initially entirely in **Plainasm**. Each source statement becomes exactly one x86-64 instruction, so the finished program is small and nothing is hidden.
+## How to play
 
-```
-begin function main
-    copy 6 into result
-    multiply result by 7
-finish function
-```
-
-What is provided in this repo:
-| `src/plainsolitaire.s` | The final x86-64 assembly (NASM syntax) that `pasmc`.|
-
-The original build chain is:
-
-```
-src/*.pasm  →  pasmc  →  plainsolitaire.s  →  nasm  →  gcc (GTK 3, Cairo)  →  plainsolitaire
-```
-
-## Tests
-
-```
-tests/run-tests.sh      # rules for every game; prints "ok 0" when nothing fails
-```
-
-## Keys
+Click a card to pick it up (a run of cards comes with it, outlined in yellow), then click where it should go.
+Double-click or right-click sends a card to its foundation. Click the stock to turn cards over or, in Spider, to deal a new row.
 
 | Key | Action |
 |---|---|
@@ -73,9 +63,8 @@ tests/run-tests.sh      # rules for every game; prints "ok 0" when nothing fails
 
 ## Copyright and licence
 
-- **Plainasm** (the assembly language, its compiler and its assembly code) is copyright **Anatolica Consulting LLC**.
-- **Plain Solitaire is free.** It is freeware for the Linux community: use it and share it, unchanged, at no charge. It is not for sale, and it comes with no warranty.
-- The rules of Klondike, FreeCell and Spider are traditional and belong to nobody. The program, its drawings and its text are original work.
-- Full wording: [COPYRIGHT.md](COPYRIGHT.md).
+- **Plainasm**, its source code and its assembly code are copyright **Anatolica Consulting LLC**. The source code is not distributed.
+- **Plain Solitaire is free.** The game is freeware for the Linux community: use it and share it, unchanged, at no charge. It is not for sale, and it comes with no warranty.
+- The rules of Klondike, FreeCell and Spider are traditional and belong to nobody.
 
-Contact: **info@anatolicaconsulting.com**
+**Contact:** info@anatolicaconsulting.com
