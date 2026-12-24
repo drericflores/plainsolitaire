@@ -8,7 +8,7 @@ Author: Dr. Eric Oliver Flores Toro.
 ## Freeware for the Linux community
 Plain Solitaire is released as freeware. You may use it and copy it, unchanged, free of charge,
 for any purpose, including sharing it with other Linux users. Do not sell it. Keep this notice with it.
-It comes with no warranty of any kind.
+It comes with no warranty of any kind. Only the assembly .s source code is provided.
 
 ## What is, and is not, claimed
 * The rules of Klondike, FreeCell and Spider are traditional games and belong to nobody. Only this
